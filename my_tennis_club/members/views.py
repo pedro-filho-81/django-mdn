@@ -50,12 +50,14 @@ arquivo: views.py
 def testing(request):
   # variável recebe todos os valores da da classe member no arquivo models.py 
   mymembers = Member.objects.all().values()
-  template = loader.get_template('template.html')
+  template = loader.get_template('testing.html')
   '''
   Criamos um objeto (DICIONÁRIO) chamado context, o preenchemos com dados e o enviamos como o primeiro parâmetro na função. (template.render())
   '''
   context = {
-    # 'fruits': ['Apple', 'Banana', 'Cherry'],   
-    # 'firstname': 'Linus',
+    # 'fruits': ['Apple', 'Banana', 'Cherry'],
+    # 'variável':  'valor' variável que vai aparecer no arquivo templete.html
+    # 'firstnam e': 'Linus',
+    "mymembers": mymembers,
   }
   return HttpResponse(template.render(context, request))
